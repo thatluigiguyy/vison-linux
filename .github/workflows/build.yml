@@ -36,7 +36,7 @@ jobs:
             --security false \
             --backports false \
             --linux-flavours amd64 \
-            --build-with-chroot false \
+            --bootloader grub-efi \
             --debian-installer false \
             --bootappend-live "boot=live components quiet splash hostname=vison username=vison" \
             --iso-application "Vison Linux" \
@@ -62,6 +62,18 @@ jobs:
           syslinux-common
           grub-efi-amd64-bin
           grub-pc-bin
+          EOF
+
+          # --- no-op isohybrid inside the chroot (binary stage runs there) ---
+          # grub-efi writes a valid EFI ISO; the later isohybrid call only adds
+          # USB-BIOS boot support we don't need, and it is missing in the chroot,
+          # which aborts the build. Provide a harmless stub so the build finishes.
+          mkdir -p config/hooks/normal
+          cat > config/hooks/normal/0001-isohybrid-stub.hook.chroot <<'EOF'
+          #!/bin/sh
+          set -e
+          printf '#!/bin/sh\nexit 0\n' > /usr/bin/isohybrid
+          chmod +x /usr/bin/isohybrid
           EOF
 
           # --- branding hook: rename the OS to Vison Linux ---

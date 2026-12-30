@@ -27,7 +27,7 @@ jobs:
             --security false \
             --backports false \
             --linux-flavours amd64 \
-            --debian-installer none \
+            --debian-installer false \
             --bootappend-live "boot=live components quiet splash hostname=vison username=vison" \
             --iso-application "Vison Linux" \
             --iso-volume "Vison Linux" \

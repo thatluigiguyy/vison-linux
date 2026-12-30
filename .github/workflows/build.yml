@@ -24,7 +24,6 @@ jobs:
             --archive-areas "main contrib non-free non-free-firmware" \
             --apt-indices false \
             --security false \
-            --updates false \
             --backports false \
             --debian-installer none \
             --mirror-bootstrap "http://deb.debian.org/debian/" \

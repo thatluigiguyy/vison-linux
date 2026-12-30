@@ -47,6 +47,11 @@ jobs:
           nano
           neofetch
           fonts-dejavu
+          isolinux
+          syslinux
+          syslinux-common
+          grub-efi-amd64-bin
+          grub-pc-bin
           EOF
 
           # --- branding hook: rename the OS to Vison Linux ---

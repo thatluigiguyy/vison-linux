@@ -14,6 +14,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y live-build xorriso debian-archive-keyring syslinux-utils isolinux
+          # isohybrid is missing/broken on the runner and only adds USB-BIOS boot
+          # support we don't need (EFI ISO). Shim it as a no-op so live-build does
+          # not abort and discard the finished ISO at that last step.
+          if ! command -v isohybrid >/dev/null 2>&1; then
+            echo '#!/bin/sh' | sudo tee /usr/local/bin/isohybrid >/dev/null
+            echo 'exit 0'   | sudo tee -a /usr/local/bin/isohybrid >/dev/null
+            sudo chmod +x /usr/local/bin/isohybrid
+            echo "installed no-op isohybrid shim"
+          fi
 
       - name: Configure Vison Linux
         run: |

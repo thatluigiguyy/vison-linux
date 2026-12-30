@@ -80,6 +80,18 @@ jobs:
           X-GNOME-Autostart-enabled=true
           EOF
 
+      - name: Patch live-build kernel Contents path
+        run: |
+          # live-build (bookworm) fetches the kernel Contents index at the old
+          # top-level path /dists/<suite>/Contents-<arch>.gz which is now 404;
+          # modern Debian keeps it under main/. Patch the helper to add main/.
+          for f in $(sudo grep -rl "Contents-" /usr/lib/live/build/ 2>/dev/null); do
+            echo "patching $f"
+            sudo sed -i 's#/Contents-#/main/Contents-#g' "$f"
+          done
+          echo "--- result ---"
+          sudo grep -rn "Contents-" /usr/lib/live/build/ || true
+
       - name: Build ISO
         run: |
           cd iso

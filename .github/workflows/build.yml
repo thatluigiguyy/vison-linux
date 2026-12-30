@@ -13,7 +13,7 @@ jobs:
       - name: Install live-build
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build xorriso debian-archive-keyring
+          sudo apt-get install -y live-build xorriso debian-archive-keyring syslinux-utils isolinux
 
       - name: Configure Vison Linux
         run: |
